@@ -1,0 +1,16 @@
+
+
+docker run --name test-postgres -p 5432:5432 -e POSTGRES_PASSWORD=password -d postgres
+
+docker exec -it test-postgres psql -h localhost -U postgres
+
+
+
+ docker run --name=test-redis -p 6379:6379 -d redis
+
+docker exec -it test-redis sh
+
+
+
+mockery --dir=./internal/repository --output=./test/internal/repository --outpkg=repository --all
+

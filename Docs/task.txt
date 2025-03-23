@@ -1,0 +1,110 @@
+Real Estate Backend Golang Developer Assessment
+Context & Problem Statement:
+You are tasked with building the backend for a real estate platform. The platform needs to handle a variety of services for users, such as property listings, user management, transaction history, and notifications. As part of this platform, your backend must scale and handle a high number of concurrent operations efficiently.
+
+Part 1: Design & Architecture (20%)
+
+Objective: Design a backend architecture for a real estate platform that handles scalability, reliability, and maintainability.
+
+System Design:
+You are designing a system for a real estate platform that must handle:
+User registration and authentication
+Property listings (for sale/rent, with categories, images, and details)
+Transaction history (purchase/rent agreements)
+Search and filtering (by location, price, type, etc.)
+Notifications (email/SMS when new properties are added or prices change)
+Design a high-level system architecture that describes the main components, such as databases, API layers, caching, queues, and background jobs.
+
+Database Design:
+Given the following entities:
+Users (name, email, hashed_password, role [buyer/seller/admin])
+Properties (address, description, price, size, type [buy/rent], owner [user_id], images)
+Transactions (buyer, seller, property_id, date, price)
+write the SQL schema to define the relationships
+Include indices on important fields to optimize search queries.
+
+
+Part 2: API Development (30%)
+
+Objective: Develop RESTful APIs for managing users, properties, and transactions. The APIs must adhere to best practices in security, performance, and scalability.
+
+User Management:
+POST /api/users/register: Register a new user.
+POST /api/users/login: Login, returning a JWT token for authentication.
+GET /api/users/{id}: Fetch user profile details.
+Implement these endpoints in Golang using the net/http package and Gorilla Mux (or similar).
+Use JWT tokens for authentication and write middleware to enforce secure access control (e.g., only admins can access user management).
+Consider rate-limiting and email verification in your solution.
+
+Property Management:
+POST /api/properties: Create a new property listing.
+GET /api/properties/{id}: Retrieve property details.
+PUT /api/properties/{id}: Update an existing property.
+DELETE /api/properties/{id}: Delete a property listing.
+Implement these endpoints to manage properties.
+Ensure properties can be added with images, descriptions, prices, etc. You can use file storage (e.g., S3) for image uploads.
+Implement search and filtering for properties using query parameters like price, location, and type.
+
+Transaction Management:
+POST /api/transactions: Create a new transaction between buyer and seller (requires property ID and buyer details).
+GET /api/transactions/{id}: Retrieve transaction details.
+Implement these endpoints. Ensure proper validation and error handling.
+Ensure only buyers and sellers associated with a property can create and view transactions.
+
+Part 3: Concurrency & Goroutines (15%)
+Objective: Handle high concurrency efficiently in a backend system.
+Concurrency in Property Management:
+In your property management system, multiple users may update or delete properties simultaneously, leading to race conditions.
+
+Task:
+Implement concurrency handling for property updates and deletions using Goroutines and sync.Mutex (or channels). Consider how you would handle concurrent updates without locking the entire system.
+Bonus: Use a worker pool model to handle property updates in batches, improving scalability when many properties are modified.
+
+Part 4: Caching & Optimization (10%)
+Objective: Optimize API performance and reduce database load.
+
+
+Caching:
+Cache property search results (GET /api/properties) for 10 minutes to reduce database load for frequently requested data.
+Cache the most popular property listings.
+Implement a caching layer in Go (use an in-memory cache like map or a library like groupcache).
+Ensure the cache is updated correctly when new properties are added or existing ones are modified.
+Discuss cache eviction strategies, such as TTL (Time to Live) and LRU (Least Recently Used).
+
+
+Optimization:
+You are experiencing performance issues due to a large number of property records. Describe any additional optimizations you would perform on the database (e.g., full-text search indexing, query optimization).
+
+
+Part 5: Testing & Validation (10%)
+Objective: Ensure the system is robust by testing functionality and edge cases.
+Unit Testing:
+
+Write unit tests for the following endpoints:
+User registration and login.
+Property creation and search.
+Transaction creation and retrieval.
+Use Go’s built-in testing framework (testing package) and any necessary mock libraries (e.g., github.com/stretchr/testify).
+Write edge cases tests, such as invalid inputs and authentication failures.
+
+API Testing:
+Write functional tests for API endpoints using Postman or Go’s net/http/httptest.
+Test for status codes, response times, and validation errors.
+
+Part 6: Security Considerations (10%)
+Objective: Build secure APIs and protect sensitive data.
+Security:
+Use password hashing (e.g., bcrypt) for storing user passwords.
+Secure the JWT token generation and validation.
+
+Part 7: Deployment (5%)
+Objective: Deploy your application in a real-world cloud environment.
+Deployment Strategy:
+Dockerize your Golang application and describe how you would deploy it on AWS or GCP.
+Provide a Dockerfile and a brief explanation of how you would deploy the app to the cloud.
+Bonus Tasks (Optional)
+Real-time Notifications (Optional):
+Implement WebSocket or Server-Sent Events (SSE) to notify users in real-time when new properties matching their criteria are listed.
+Advanced Search (Optional):
+Implement Elasticsearch for full-text search and filtering, allowing fast searches by location, price, property type, etc.
+
